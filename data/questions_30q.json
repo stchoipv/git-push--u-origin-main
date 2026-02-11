@@ -1,0 +1,366 @@
+{
+  "version": "30Q-2026-02",
+  "scale": "likert_1_5",
+  "questions": [
+    {
+      "id": 1,
+      "index_code": "R",
+      "index_name_ko": "감수성",
+      "index_name_en": "Receptivity",
+      "sub_index_no": 1,
+      "source_item_no": 1,
+      "question": {
+        "en": "I like designing things.",
+        "ko": "나는 무엇이든 디자인하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 2,
+      "index_code": "W",
+      "index_name_ko": "실천성",
+      "index_name_en": "Work Completion",
+      "sub_index_no": 1,
+      "source_item_no": 2,
+      "question": {
+        "en": "I can manage my pocket money well.",
+        "ko": "나는 용돈 관리를 잘할 수 있습니다."
+      }
+    },
+    {
+      "id": 3,
+      "index_code": "L",
+      "index_name_ko": "리더십(진취성)",
+      "index_name_en": "Leadership",
+      "sub_index_no": 1,
+      "source_item_no": 3,
+      "question": {
+        "en": "I think that being a sports team coach would suit me well.",
+        "ko": "나는 스포츠팀 감독이 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 4,
+      "index_code": "C",
+      "index_name_ko": "인지스타일 지수",
+      "index_name_en": "Cognitive Style Index (Intuitive–Analytical)",
+      "sub_index_no": 1,
+      "source_item_no": 4,
+      "question": {
+        "en": "I like exploring caves.",
+        "ko": "나는 동굴을 탐험하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 5,
+      "index_code": "P",
+      "index_name_ko": "신체활동성",
+      "index_name_en": "Activity Level (Physical Activity)",
+      "sub_index_no": 1,
+      "source_item_no": 5,
+      "question": {
+        "en": "I like exercising on a regular basis.",
+        "ko": "나는 규칙적으로 운동하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 6,
+      "index_code": "S",
+      "index_name_ko": "사회성",
+      "index_name_en": "Sociability (Social Skills)",
+      "sub_index_no": 1,
+      "source_item_no": 6,
+      "question": {
+        "en": "I would enjoy volunteering to help neighbors in need.",
+        "ko": "나는 봉사활동을 하며 어려운 이웃을 잘 도와줄 수 있습니다."
+      }
+    },
+    {
+      "id": 7,
+      "index_code": "R",
+      "index_name_ko": "감수성",
+      "index_name_en": "Receptivity",
+      "sub_index_no": 2,
+      "source_item_no": 7,
+      "question": {
+        "en": "I like writing poems or novels.",
+        "ko": "나는 시나 소설을 쓰기를 좋아합니다."
+      }
+    },
+    {
+      "id": 8,
+      "index_code": "W",
+      "index_name_ko": "실천성",
+      "index_name_en": "Work Completion",
+      "sub_index_no": 2,
+      "source_item_no": 8,
+      "question": {
+        "en": "I think that being an accountant would suit me well.",
+        "ko": "나는 회계사가 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 9,
+      "index_code": "L",
+      "index_name_ko": "리더십(진취성)",
+      "index_name_en": "Leadership",
+      "sub_index_no": 2,
+      "source_item_no": 9,
+      "question": {
+        "en": "I am good at planning schedules and managing as the head of an organization.",
+        "ko": "나는 단체의 대표로서 계획을 짜거나 운영을 하는 것을 잘할 수 있습니다."
+      }
+    },
+    {
+      "id": 10,
+      "index_code": "C",
+      "index_name_ko": "인지스타일 지수",
+      "index_name_en": "Cognitive Style Index (Intuitive–Analytical)",
+      "sub_index_no": 2,
+      "source_item_no": 10,
+      "question": {
+        "en": "I think I would enjoy exploring space or the deep ocean.",
+        "ko": "나는 우주나 바다 속을 탐험하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 11,
+      "index_code": "P",
+      "index_name_ko": "신체활동성",
+      "index_name_en": "Activity Level (Physical Activity)",
+      "sub_index_no": 2,
+      "source_item_no": 17,
+      "question": {
+        "en": "I am better at tasks involving physical activity than stationary tasks.",
+        "ko": "나는 가만히 앉아서 하는 일보다는 몸을 움직이면서 하는 일을 더 잘할 수 있습니다."
+      }
+    },
+    {
+      "id": 12,
+      "index_code": "S",
+      "index_name_ko": "사회성",
+      "index_name_en": "Sociability (Social Skills)",
+      "sub_index_no": 2,
+      "source_item_no": 84,
+      "question": {
+        "en": "I can help people on the street by giving clear directions.",
+        "ko": "나는 거리에서 길 찾는 사람들을 잘 도와줄 수 있습니다."
+      }
+    },
+    {
+      "id": 13,
+      "index_code": "R",
+      "index_name_ko": "감수성",
+      "index_name_en": "Receptivity",
+      "sub_index_no": 3,
+      "source_item_no": 13,
+      "question": {
+        "en": "I can play a musical instrument or two.",
+        "ko": "나는 한두 개 정도의 악기를 다룰 수 있습니다."
+      }
+    },
+    {
+      "id": 14,
+      "index_code": "W",
+      "index_name_ko": "실천성",
+      "index_name_en": "Work Completion",
+      "sub_index_no": 3,
+      "source_item_no": 14,
+      "question": {
+        "en": "When working, I prefer following rules or prescribed instructions instead of doing it my way.",
+        "ko": "나는 일을 할 때 내 방식대로 하기보다, 정해진 규칙과 절차를 따르는 편입니다."
+      }
+    },
+    {
+      "id": 15,
+      "index_code": "L",
+      "index_name_ko": "리더십(진취성)",
+      "index_name_en": "Leadership",
+      "sub_index_no": 3,
+      "source_item_no": 15,
+      "question": {
+        "en": "I think that being a diplomat would suit me well.",
+        "ko": "나는 외교관이 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 16,
+      "index_code": "C",
+      "index_name_ko": "인지스타일 지수",
+      "index_name_en": "Cognitive Style Index (Intuitive–Analytical)",
+      "sub_index_no": 3,
+      "source_item_no": 16,
+      "question": {
+        "en": "I am good at conducting scientific experiments.",
+        "ko": "나는 과학 실험을 잘할 수 있습니다."
+      }
+    },
+    {
+      "id": 17,
+      "index_code": "P",
+      "index_name_ko": "신체활동성",
+      "index_name_en": "Activity Level (Physical Activity)",
+      "sub_index_no": 3,
+      "source_item_no": 89,
+      "question": {
+        "en": "I am good at repairing broken furniture such as chairs and desks.",
+        "ko": "나는 내가 사용하는 책상이나 의자를 잘 고칠 수 있습니다."
+      }
+    },
+    {
+      "id": 18,
+      "index_code": "S",
+      "index_name_ko": "사회성",
+      "index_name_en": "Sociability (Social Skills)",
+      "sub_index_no": 3,
+      "source_item_no": 18,
+      "question": {
+        "en": "I like taking care of young children.",
+        "ko": "나는 보육원에서 어린이들을 돌보는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 19,
+      "index_code": "R",
+      "index_name_ko": "감수성",
+      "index_name_en": "Receptivity",
+      "sub_index_no": 4,
+      "source_item_no": 19,
+      "question": {
+        "en": "I like making creative objects using a variety of materials.",
+        "ko": "나는 여러 가지 재료를 이용해서 창작품을 만드는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 20,
+      "index_code": "W",
+      "index_name_ko": "실천성",
+      "index_name_en": "Work Completion",
+      "sub_index_no": 4,
+      "source_item_no": 20,
+      "question": {
+        "en": "I like creating websites or blogs for my family or groups I belong to.",
+        "ko": "나는 나의 가족이나 내가 소속된 조직을 위해서 홈페이지나 블로그를 만드는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 21,
+      "index_code": "L",
+      "index_name_ko": "리더십(진취성)",
+      "index_name_en": "Leadership",
+      "sub_index_no": 4,
+      "source_item_no": 21,
+      "question": {
+        "en": "When my friends are behaving badly, I can persuade them to behave better.",
+        "ko": "나는 친구들이 나쁜 행동을 할 때 그렇게 하지 않도록 잘 설득할 수 있습니다."
+      }
+    },
+    {
+      "id": 22,
+      "index_code": "C",
+      "index_name_ko": "인지스타일 지수",
+      "index_name_en": "Cognitive Style Index (Intuitive–Analytical)",
+      "sub_index_no": 4,
+      "source_item_no": 22,
+      "question": {
+        "en": "I think that being a scientist would suit me well.",
+        "ko": "나는 과학자가 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 23,
+      "index_code": "P",
+      "index_name_ko": "신체활동성",
+      "index_name_en": "Activity Level (Physical Activity)",
+      "sub_index_no": 4,
+      "source_item_no": 23,
+      "question": {
+        "en": "I am good at running.",
+        "ko": "나는 달리기를 잘할 수 있습니다."
+      }
+    },
+    {
+      "id": 24,
+      "index_code": "S",
+      "index_name_ko": "사회성",
+      "index_name_en": "Sociability (Social Skills)",
+      "sub_index_no": 4,
+      "source_item_no": 24,
+      "question": {
+        "en": "I think that being a camp counselor would suit me well.",
+        "ko": "나는 다양한 종류의 캠프 지도자가 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 25,
+      "index_code": "R",
+      "index_name_ko": "감수성",
+      "index_name_en": "Receptivity",
+      "sub_index_no": 5,
+      "source_item_no": 25,
+      "question": {
+        "en": "I like creating and exhibiting my work.",
+        "ko": "나는 작품을 만들어 전시하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 26,
+      "index_code": "W",
+      "index_name_ko": "실천성",
+      "index_name_en": "Work Completion",
+      "sub_index_no": 5,
+      "source_item_no": 26,
+      "question": {
+        "en": "I like organizing my desk neatly.",
+        "ko": "나는 책상을 깔끔하게 정리정돈하는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 27,
+      "index_code": "L",
+      "index_name_ko": "리더십(진취성)",
+      "index_name_en": "Leadership",
+      "sub_index_no": 5,
+      "source_item_no": 27,
+      "question": {
+        "en": "I think that being a politician would suit me well.",
+        "ko": "나는 정치가가 나의 직업으로 잘 어울릴 것 같습니다."
+      }
+    },
+    {
+      "id": 28,
+      "index_code": "C",
+      "index_name_ko": "인지스타일 지수",
+      "index_name_en": "Cognitive Style Index (Intuitive–Analytical)",
+      "sub_index_no": 5,
+      "source_item_no": 28,
+      "question": {
+        "en": "I think I would enjoy writing laboratory research papers.",
+        "ko": "나는 연구실에서 연구 논문을 쓰는 것을 좋아합니다."
+      }
+    },
+    {
+      "id": 29,
+      "index_code": "P",
+      "index_name_ko": "신체활동성",
+      "index_name_en": "Activity Level (Physical Activity)",
+      "sub_index_no": 5,
+      "source_item_no": 29,
+      "question": {
+        "en": "I think that being a 911 emergency rescuer would suit me well.",
+        "ko": "나는 911 구조대원(응급 구조요원)이 나에게 잘 맞는 직업이라고 생각합니다."
+      }
+    },
+    {
+      "id": 30,
+      "index_code": "S",
+      "index_name_ko": "사회성",
+      "index_name_en": "Sociability (Social Skills)",
+      "sub_index_no": 5,
+      "source_item_no": 30,
+      "question": {
+        "en": "I like helping people around me who are in difficulty.",
+        "ko": "나는 주변에 어려움을 겪고 있는 사람을 도와주기를 좋아합니다."
+      }
+    }
+  ]
+}

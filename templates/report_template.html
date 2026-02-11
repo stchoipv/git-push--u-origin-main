@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>BrainDot Education Report</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --card:#f9fafb;
+      --line:#e5e7eb;
+      --primary:#1d4ed8;
+      --primary2:#2563eb;
+      --good:#065f46;
+      --warn:#92400e;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;color:var(--text);background:var(--bg);}
+    .container{max-width:980px;margin:0 auto;padding:28px 18px 60px;}
+    header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);z-index:10}
+    .header-inner{max-width:980px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--primary);}
+    .spacer{flex:1}
+    select,button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;}
+    button{cursor:pointer}
+    button.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .hero{padding-top:26px;}
+    h1{margin:0 0 6px;font-size:34px;letter-spacing:-.02em}
+    .sub{color:var(--muted);font-size:15px;line-height:1.4}
+    .meta-grid{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .meta{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+    .meta .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    .meta .v{margin-top:6px;font-weight:600}
+    .note{margin-top:14px;color:var(--muted);font-size:12.5px}
+    .section{margin-top:28px;}
+    .section h2{margin:0 0 10px;font-size:20px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;}
+    .card h3{margin:0 0 8px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    ul{margin:8px 0 0 18px;padding:0}
+    li{margin:4px 0;line-height:1.35}
+    .index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .index-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;}
+    .index-top{display:flex;align-items:flex-start;gap:10px;}
+    .badge{font-weight:700;border-radius:999px;padding:6px 10px;background:#eff6ff;color:#1e40af;font-size:12px;min-width:48px;text-align:center}
+    .index-name{font-weight:700}
+    .index-label{color:var(--muted);font-size:12.5px;margin-top:2px}
+    .bar{margin-top:10px;height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .bar > div{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:999px}
+    .mini{margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.35}
+    .deep{border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px;margin-top:12px;}
+    .deep h3{margin:0 0 8px;font-size:16px}
+    .deep .content{color:#111827;line-height:1.55}
+    .deep .content p{margin:10px 0}
+    .major-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:12.5px;color:#111827}
+    .footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12.5px;line-height:1.45}
+    .print-only{display:none}
+    @media (max-width:780px){
+      .meta-grid{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .index-grid{grid-template-columns:1fr}
+      h1{font-size:28px}
+    }
+    @media print{
+      header{display:none !important}
+      body{background:#fff}
+      .container{padding:0 0 0 0}
+      .card{background:#fff}
+      .deep{break-inside:avoid;page-break-inside:avoid}
+      .section{page-break-inside:avoid}
+      a{color:inherit;text-decoration:none}
+      .note{color:#374151}
+      .print-only{display:block}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="dot"></span><span>BrainDot</span></div>
+    <div class="spacer"></div>
+    <label style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;">
+      <span data-i18n="ui.language">Language</span>
+      <select id="langSelect"></select>
+    </label>
+    <button class="primary" id="printBtn" data-i18n="ui.print">Print / Save as PDF</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="print-only" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div class="dot"></div><div style="font-weight:700;">BrainDot</div>
+      </div>
+    </div>
+    <h1 data-i18n="report.title">BrainDot Education Profile</h1>
+    <div class="sub" data-i18n="report.subtitle">Learning & Academic Pathways Report</div>
+
+    <div class="meta-grid" id="metaGrid"></div>
+    <div class="note" id="confNote" data-i18n="note.confidential">Confidential student report. For educational guidance only; not a diagnosis.</div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.snapshot">Snapshot</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-i18n="label.top_strengths">Top strengths</h3>
+        <ul id="topStrengths"></ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="label.best_conditions">Best learning conditions</h3>
+        <ul id="bestConditions"></ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="label.growth_edges">Growth edges</h3>
+        <ul id="growthEdges"></ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="label.recommended_clusters">Top-fit clusters</h3>
+        <div id="clusters"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.index_overview">Cognitive Index Overview</h2>
+    <div class="index-grid" id="indexGrid"></div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.deep_dive">Index Deep Dive (Long Form)</h2>
+    <div id="deepDive"></div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.academic_pathways">Academic Pathways (Major Index)</h2>
+    <div class="card" style="background:#fff">
+      <h3 data-i18n="label.recommended_majors">Recommended majors to explore</h3>
+      <div id="majorsList"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.next_steps">Next Steps</h2>
+    <div class="card" style="background:#fff">
+      <ol style="margin:0;padding-left:18px;line-height:1.5">
+        <li><strong>Try one course + one project + one extracurricular</strong> that matches your top cluster. Keep a short reflection log (what energized you, what drained you, what you would do again).</li>
+        <li><strong>Build a weekly routine</strong>: 3 priorities + visible deadlines + a 30-minute weekly review. Consistency matters more than intensity.</li>
+        <li><strong>Schedule a conversation</strong> with a counselor/mentor: share this report, ask for 2–3 “real-world” exposure ideas (shadowing, volunteering, club role).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 data-i18n="section.about">About BrainDot</h2>
+    <div class="card" style="background:#fff">
+      <div id="aboutText" style="line-height:1.55;color:#111827"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>BrainDot.ai</strong> • Educational guidance report template (sample content). Replace sample data with real scores to generate a student report.</div>
+  </div>
+</div>
+
+<script id="bd-report" type="application/json">__REPORT_JSON__</script>
+<script id="bd-i18n-en" type="application/json">{"labels": {"lang.name": "English", "report.title": "BrainDot Education Profile", "report.subtitle": "Learning & Academic Pathways Report", "ui.print": "Print / Save as PDF", "ui.language": "Language", "section.snapshot": "Snapshot", "section.index_overview": "Cognitive Index Overview", "section.deep_dive": "Index Deep Dive (Long Form)", "section.academic_pathways": "Academic Pathways (Major Index)", "section.next_steps": "Next Steps", "section.about": "About BrainDot", "field.student": "Student", "field.grade": "Grade", "field.school": "School", "field.date": "Report Date", "field.report_id": "Report ID", "label.top_strengths": "Top strengths", "label.best_conditions": "Best learning conditions", "label.growth_edges": "Growth edges", "label.recommended_clusters": "Top-fit clusters", "label.recommended_majors": "Recommended majors to explore", "note.confidential": "Confidential student report. For educational guidance only; not a diagnosis."}, "narratives": {"R": "<p><strong>Reception (R)<\/strong> reflects how naturally you notice meaning, mood, and details—whether in stories, images, music, people, or the “feel” of a situation. Students with a higher R score tend to learn through <em>connection<\/em>: they remember what a lesson <em>means<\/em>, not just what it says.<\/p>
+<p>In school, this often shows up as an ability to write with voice, interpret themes, design something visually appealing, or explain an idea using examples and metaphors. You may also be more sensitive to classroom climate—your focus can improve when you feel respected and emotionally safe, and drop when the environment feels tense or dismissive.<\/p>
+<p><strong>How to use this strength<\/strong>: choose study methods that let you <em>translate information into meaning<\/em>. Summarize chapters as short stories, create visual notes, build mind-maps, and connect concepts to real people and real problems. When you’re preparing presentations, lean into storytelling (problem → tension → insight → solution) and let your natural sense of aesthetics support clear slides, posters, or portfolios.<\/p>
+<p><strong>What to watch for<\/strong>: high R students can sometimes over-focus on inspiration and under-use structure. When the work is repetitive, your motivation may dip even though your potential is high. The fix is not “try harder,” but “add scaffolding”: a simple weekly plan, shorter work sprints, and concrete checklists.<\/p>
+<p><strong>Best-fit enrichment<\/strong>: writing workshops, debate with narrative framing, design/visual arts, film & media projects, music, theatre tech, and any class that rewards interpretation (literature, history, humanities).<\/p>", "F": "<p><strong>Follow-through (F)<\/strong> reflects how reliably you turn intentions into completed work—planning, organizing, and staying steady through routine tasks. Students with higher F score tend to feel calmer when there is a clear order: “first this, demonstrate that, submit here.”<\/p>
+<p>With a balanced F score, you can be productive, but your consistency depends on the system around you. When expectations are clear and deadlines are visible, you do well. When tasks are vague or long-term, it helps to break them into smaller milestones.<\/p>
+<p><strong>Build a simple execution system<\/strong>: (1) a weekly “one-page plan” (top 3 priorities + due dates), (2) daily 20–30 minute focus blocks, and (3) an end-of-week reset (clean your digital files and notes, check missing assignments, prepare the next week). This is the smallest routine that creates the biggest academic stability.<\/p>
+<p><strong>What to watch for<\/strong>: over-commitment. When you say yes to too many activities, follow-through suffers—not because you lack ability, but because time gets fragmented. Protect your best hours for the hardest subjects.<\/p>
+<p><strong>Best-fit enrichment<\/strong>: internships or clubs with clear roles, project management tools, structured practice (math drills, language routines), and study groups that meet at a fixed schedule.<\/p>", "L": "<p><strong>Leadership (L)<\/strong> reflects initiative, influence, and the ability to organize people around a goal. High L does not always mean “loud.” It often means you naturally see what needs to happen next, and you feel responsible for making progress.<\/p>
+<p>In school, high L students tend to step into roles such as team captain, group presenter, club officer, mentor, or peer tutor. You may enjoy representing a group and speaking on behalf of others—especially when the purpose feels meaningful.<\/p>
+<p><strong>How to use this strength<\/strong>: choose activities where leadership is practiced with feedback. That can be student government, debate, Model UN, service clubs, journalism/editorial teams, robotics team management, or event planning. The key is having real deadlines and real stakeholders, so leadership becomes a skill—not a title.<\/p>
+<p><strong>What to watch for<\/strong>: carrying too much. High L students can become the “fixer” and end up doing more than their share. Set clear roles, delegate early, and practice asking for help. Leadership grows when you build systems that let others succeed.<\/p>
+<p><strong>Best-fit enrichment<\/strong>: public speaking, facilitation training, conflict resolution, leadership programs, and roles that combine persuasion with service (peer mentoring, community projects).<\/p>", "C": "<p><strong>Cognitive Style (C)<\/strong> describes how you prefer to process information on a spectrum from <strong>Analytical<\/strong> (step-by-step, evidence, logic) to <strong>Intuitive<\/strong> (patterns, meaning, big-picture synthesis). A balanced profile can switch modes depending on the subject.<\/p>
+<p>With a slight analytical tilt, you tend to feel confident when you can test ideas: solve problems, check answers, compare evidence, and build a clear argument. You may enjoy science or math when the rules are consistent—and you may also enjoy humanities when you can structure an essay like a logical case.<\/p>
+<p><strong>Best learning methods<\/strong>: for analytical mode, use practice questions, worked examples, and error logs (“what went wrong and why”). For intuitive mode, use concept maps, analogies, and teaching someone else the big picture. The strongest students learn to pair both: first build a framework (intuition), then verify it through drills (analysis).<\/p>
+<p><strong>What to watch for<\/strong>: getting stuck in one mode. If you only analyze, you can lose motivation and miss creativity. If you only intuit, details and deadlines can slip. A simple rule helps: start broad (what is this about?), then go narrow (what do I need to prove or solve?).<\/p>
+<p><strong>Best-fit enrichment<\/strong>: research projects, debate, science fairs, data analysis, philosophy/ethics discussions, and interdisciplinary classes that reward both reasoning and imagination.<\/p>", "P": "<p><strong>Physicality (P)<\/strong> reflects how much movement, hands-on activity, and physical engagement support your focus and learning. Students with higher P often learn best by doing: building, performing, experimenting, practicing, or moving.<\/p>
+<p>With a developing P score, movement may not be your primary learning engine—but you can still benefit from “light kinesthetic” strategies. Short movement breaks can refresh attention and reduce stress, even if you don’t identify as a highly physical learner.<\/p>
+<p><strong>Study strategies<\/strong>: use 25–30 minute sprints with 3–5 minute resets; study standing occasionally; use handwriting for difficult concepts; turn memorization into small “walk-and-recite” routines. If you feel stuck, change the environment—different desk, different room, or a quick walk—then return.<\/p>
+<p><strong>Best-fit enrichment<\/strong>: lab classes, maker projects, engineering or robotics build days, theatre production, sports or dance as stress regulation, and any activity that creates a healthy rhythm for your week.<\/p>", "S": "<p><strong>Sociality (S)<\/strong> reflects how strongly you learn through people—collaboration, empathy, teaching, and service. High S students often gain energy from teamwork and feel motivated when their work helps others.<\/p>
+<p>In school, this can appear as strong communication, peer support, tutoring, counseling instincts, or leadership in group settings. You may be sensitive to relationships and fairness, and you often notice when someone is left out or struggling.<\/p>
+<p><strong>How to use this strength<\/strong>: build at least one learning loop that includes other people. Study groups, peer tutoring, explaining a concept to a friend, or presenting what you learned to a parent can increase retention dramatically. High S students also do well when they can connect learning to real-world impact (service projects, community research, mentoring).<\/p>
+<p><strong>What to watch for<\/strong>: people-pleasing. You may take on emotional responsibility for others and lose study time. Set boundaries: schedule “no-phone focus blocks,” and remember that being supportive works best when you are also steady.<\/p>
+<p><strong>Best-fit enrichment<\/strong>: volunteer/service learning, peer mentoring, counseling-oriented clubs, collaborative media teams, and courses that involve discussion and human stories (psychology, sociology, education, communication).<\/p>", "M": "<p><strong>Major Index (M)<\/strong> translates academic interest signals into possible college majors and pathways. It is not a “final answer,” but a map of directions that are worth exploring through classes, projects, and real conversations with mentors.<\/p>
+<p>In the education report, BrainDot groups majors into clusters (e.g., Communication & Social Sciences, Design & Creative Media, Health & Human Services) and recommends next-step experiments: a course to try, a project to build, and an extracurricular that matches your strengths.<\/p>"}, "about": "BrainDot is an AI-assisted educational guidance framework designed to help students describe how they learn and where they may thrive academically. BrainDot assumes people are not “fixed types.” Your profile is a snapshot—useful for reflection and planning, not a label.
+
+How we use AI: AI helps organize patterns from responses into readable insights. We aim for transparency, minimal data collection, and student-first privacy. This report supports educational conversations with families, counselors, and teachers. It is not a medical or psychological diagnosis."}</script>
+<script id="bd-i18n-ko" type="application/json">{"labels": {"lang.name": "한국어", "report.title": "BrainDot 교육 리포트", "report.subtitle": "학습·전공 탐색 결과 보고서", "ui.print": "인쇄 / PDF 저장", "ui.language": "언어", "section.snapshot": "요약", "section.index_overview": "인지 인덱스 개요", "section.deep_dive": "인덱스별 상세 해설(롱폼)", "section.academic_pathways": "전공 탐색(전공 인덱스 M)", "section.next_steps": "다음 단계 제안", "section.about": "BrainDot 소개", "field.student": "학생", "field.grade": "학년", "field.school": "학교", "field.date": "리포트 날짜", "field.report_id": "리포트 ID", "label.top_strengths": "핵심 강점", "label.best_conditions": "학습에 유리한 조건", "label.growth_edges": "성장 포인트", "label.recommended_clusters": "적합 클러스터", "label.recommended_majors": "탐색 추천 전공", "note.confidential": "본 리포트는 교육적 가이드를 위한 참고 자료이며, 의료·심리 진단이 아닙니다."}, "narratives": {"R": "<p><strong>감수성 (R)<\/strong>은 이야기를 읽을 때의 분위기, 이미지의 디테일, 사람의 감정 변화처럼 ‘의미와 결’을 얼마나 자연스럽게 포착하는지를 보여줍니다. R 점수가 높은 학생은 단순 암기보다 <em>연결과 해석<\/em>을 통해 더 잘 이해하고 기억하는 경향이 있습니다.<\/p>
+<p>학습 상황에서는 글의 주제를 파악하거나, 표현력이 있는 글쓰기를 하거나, 시각적으로 보기 좋은 결과물을 만드는 능력으로 나타날 수 있습니다. 또한 교실 분위기(존중, 안정감)에 따라 집중력이 크게 달라질 수 있습니다.<\/p>
+<p><strong>강점 활용법<\/strong>: 정보를 ‘의미 있는 이야기’로 바꿔보세요. 단원 내용을 짧은 스토리로 요약하거나, 마인드맵·이미지 노트·비유(메타포)를 활용하면 학습 효율이 올라갑니다. 발표를 준비할 때는 ‘문제→긴장→통찰→해결’ 구조로 스토리텔링을 만들고, 자연스러운 미적 감각으로 슬라이드·포스터·포트폴리오를 깔끔하게 구성하는 것이 도움이 됩니다.<\/p>
+<p><strong>주의할 점<\/strong>: R가 높은 학생은 영감이 올 때 성과가 크게 나지만, 반복 과제에서는 동기가 떨어질 수 있습니다. 이때 필요한 것은 ‘의지’보다 ‘구조’입니다. 주간 계획 1장, 짧은 학습 스프린트, 체크리스트처럼 작은 발판이 꾸준함을 만들어 줍니다.<\/p>
+<p><strong>추천 활동<\/strong>: 글쓰기/독서 토론, 디자인·미술, 영화·미디어 프로젝트, 음악, 연극(무대/기술 포함), 인문·역사·문학처럼 해석과 표현이 중요한 과목.<\/p>", "F": "<p><strong>실천성 (F)<\/strong>은 계획을 세우고, 정리하고, 마감까지 완성하는 ‘실행의 안정성’을 보여줍니다. F가 높은 학생은 순서가 분명한 과제(“이렇게 하고 제출”)에서 심리적으로 편안함을 느끼는 경우가 많습니다.<\/p>
+<p>F가 균형형이면, 능력은 충분하지만 ‘시스템’에 따라 결과가 달라질 수 있습니다. 과제 기준이 명확하고 마감이 눈에 보이면 잘해내지만, 장기 프로젝트나 모호한 과제는 작은 단계로 쪼개는 전략이 필요합니다.<\/p>
+<p><strong>가장 단순한 실행 시스템<\/strong>: (1) 주간 1페이지 계획(Top 3 + 마감일), (2) 매일 20~30분 집중 블록, (3) 주말 리셋(노트/파일 정리, 누락 과제 확인, 다음 주 준비). 이 정도만으로도 학업 안정성이 크게 올라갑니다.<\/p>
+<p><strong>주의할 점<\/strong>: 과도한 일정입니다. ‘할 수 없는’ 게 아니라 ‘시간이 분절’되면 실행력이 떨어집니다. 어려운 과목에는 최고의 시간을 남겨두는 것이 핵심입니다.<\/p>", "L": "<p><strong>리더십 (L)<\/strong>은 주도성, 영향력, 그리고 사람을 목표로 모으는 능력을 의미합니다. 높은 L은 반드시 ‘말이 많은 성격’을 뜻하지 않습니다. 오히려 “다음에 무엇을 해야 하는지”를 자연스럽게 보고, 진행을 책임지려는 태도로 나타나는 경우가 많습니다.<\/p>
+<p>학교에서는 팀장, 발표 담당, 동아리 임원, 멘토, 튜터 역할로 드러날 수 있습니다. 특히 ‘의미 있는 목적’이 있을 때 몰입이 커지는 경향이 있습니다.<\/p>
+<p><strong>강점 활용법<\/strong>: 피드백이 있는 리더십 활동을 선택하세요. 학생회, 토론, Model UN, 봉사 동아리, 기자단/편집팀, 로봇팀 운영, 행사 기획 등처럼 ‘실제 마감’과 ‘이해관계자’가 있는 환경에서 리더십은 기술로 성장합니다.<\/p>
+<p><strong>주의할 점<\/strong>: 혼자 짊어지는 습관입니다. 역할을 일찍 나누고, 위임을 연습하며, 도움을 요청하는 것은 약점이 아니라 리더십의 일부입니다.<\/p>", "C": "<p><strong>인지 스타일 (C)<\/strong>은 정보를 처리하는 선호가 <strong>분석형<\/strong>(단계적·논리·근거)에서 <strong>직관형<\/strong>(패턴·의미·큰 그림) 사이 어디에 가까운지를 설명합니다. 균형형은 과목에 따라 모드를 바꿀 수 있다는 장점이 있습니다.<\/p>
+<p>분석 성향이 약간 강하면, 정답을 검증하고 근거를 쌓는 방식에서 자신감을 느낍니다. 과학·수학처럼 규칙이 분명한 과목에서 강점을 보일 수 있고, 인문 과목도 논리적 구조(주장-근거-결론)로 정리하면 성과가 좋아집니다.<\/p>
+<p><strong>추천 학습법<\/strong>: 분석 모드에서는 문제풀이·오답노트·근거 체크가 효과적이고, 직관 모드에서는 개념도·비유·남에게 설명하기가 좋습니다. 가장 강력한 방식은 “큰 그림(직관) → 검증(분석)”을 함께 쓰는 것입니다.<\/p>
+<p><strong>주의할 점<\/strong>: 한쪽 모드에만 머무는 것입니다. 시작은 넓게(무엇에 대한 내용인가), 마무리는 좁게(무엇을 증명/해결해야 하는가)라는 규칙이 도움이 됩니다.<\/p>", "P": "<p><strong>신체활동 (P)<\/strong>은 움직임과 손으로 하는 활동이 집중과 학습에 얼마나 도움을 주는지를 보여줍니다. P가 높은 학생은 ‘해보면서’ 배우는 방식에서 가장 빠르게 성장합니다.<\/p>
+<p>P가 발달형(중간 이하)이라도, ‘가벼운 신체 전략’은 충분히 도움이 됩니다. 짧은 움직임 휴식은 집중력을 회복시키고 스트레스를 낮춰줍니다.<\/p>
+<p><strong>추천 학습법<\/strong>: 25~30분 집중 + 3~5분 리셋, 서서 공부하기, 어려운 개념은 손글씨로 정리하기, 짧게 걸으며 암기하기(워킹 리허설). 막힐 때는 환경을 바꿨다가 다시 돌아오는 것도 효과적입니다.<\/p>", "S": "<p><strong>사회성 (S)<\/strong>은 사람을 통해 배우는 정도—협업, 공감, 가르치기, 봉사—를 의미합니다. 높은 S는 팀 활동에서 에너지를 얻고, ‘누군가에게 도움이 된다’는 감각이 동기가 되는 경우가 많습니다.<\/p>
+<p>학교에서는 의사소통 능력, 친구 돕기, 튜터링, 상담 성향, 그룹 활동에서의 안정감으로 나타날 수 있습니다. 관계와 공정성에 민감해 주변의 어려움을 잘 알아차리기도 합니다.<\/p>
+<p><strong>강점 활용법<\/strong>: 사람과 연결된 학습 루프를 최소 1개 만들면 기억력이 크게 올라갑니다. 스터디 그룹, 친구에게 설명하기, 발표하기, 멘토와의 대화가 도움이 됩니다. 또한 봉사 프로젝트처럼 ‘현실 문제’와 연결될 때 학습의 의미가 커집니다.<\/p>
+<p><strong>주의할 점<\/strong>: 과도한 배려로 공부 시간이 줄어드는 것입니다. ‘집중 블록’은 보호하고, 경계(boundary)를 연습하는 것이 필요합니다.<\/p>", "M": "<p><strong>전공 인덱스 (M)<\/strong>는 학업 흥미 신호를 바탕으로, 탐색해볼 만한 미국 대학 전공(및 유관 전공)을 제안합니다. 이는 ‘정답’이 아니라, 수업·프로젝트·멘토 인터뷰를 통해 검증할 수 있는 ‘탐색 지도’입니다.<\/p>
+<p>교육용 리포트에서는 전공을 클러스터로 묶어 제시하고(예: 커뮤니케이션/사회과학, 디자인/크리에이티브 미디어, 보건/휴먼서비스 등), 다음 단계 실험(추천 과목 1개, 프로젝트 1개, 활동 1개)을 함께 제안합니다.<\/p>"}, "about": "BrainDot은 학생이 ‘어떻게 배우는지’와 ‘어떤 학업 환경에서 성장하는지’를 설명하기 위한 AI 기반 교육 가이던스 프레임워크입니다. BrainDot은 사람을 고정된 유형으로 규정하지 않습니다. 이 리포트는 현재의 스냅샷이며, 계획과 성찰을 돕는 도구이지 라벨이 아닙니다.
+
+AI의 역할: 응답 데이터를 토대로 패턴을 정리하고, 이해하기 쉬운 문장으로 설명하는 데 AI를 활용합니다. BrainDot은 투명성, 최소한의 데이터 수집, 학생 중심 프라이버시를 지향합니다. 본 리포트는 가정·상담사·교사와의 교육적 대화를 위한 참고 자료이며, 의료·심리 진단이 아닙니다."}</script>
+<script id="bd-i18n-es" type="application/json">{"labels": {"lang.name": "Español", "report.title": "Perfil Educativo BrainDot", "report.subtitle": "Informe de Aprendizaje y Rutas Académicas", "ui.print": "Imprimir / Guardar como PDF", "ui.language": "Idioma", "section.snapshot": "Resumen", "section.index_overview": "Resumen de Índices Cognitivos", "section.deep_dive": "Análisis Detallado (Versión Larga)", "section.academic_pathways": "Rutas Académicas (Índice de Especialidad)", "section.next_steps": "Próximos Pasos", "section.about": "Acerca de BrainDot", "field.student": "Estudiante", "field.grade": "Grado", "field.school": "Escuela", "field.date": "Fecha del informe", "field.report_id": "ID del informe", "label.top_strengths": "Fortalezas principales", "label.best_conditions": "Mejores condiciones de aprendizaje", "label.growth_edges": "Áreas de crecimiento", "label.recommended_clusters": "Clústeres recomendados", "label.recommended_majors": "Carreras recomendadas para explorar", "note.confidential": "Informe confidencial para orientación educativa; no es un diagnóstico."}, "narratives": {"R": "<p><strong>Recepción (R)<\/strong> refleja la facilidad con la que percibes significado, ambiente y detalles—en historias, imágenes, música o en las emociones de las personas. Cuando R es alto, sueles aprender por <em>conexión<\/em>: recuerdas lo que una idea <em>significa<\/em>, no solo lo que dice.<\/p>
+<p>En la escuela, esto puede verse en escritura con “voz”, interpretación de temas, diseño visual o explicaciones con ejemplos y metáforas. También puede influir el clima del aula: te concentras mejor cuando hay respeto y seguridad emocional.<\/p>
+<p><strong>Cómo aprovecharlo<\/strong>: convierte la información en significado. Usa mapas mentales, notas visuales, resúmenes en forma de historia y analogías. Para presentaciones, usa una estructura narrativa (problema → tensión → idea → solución) y apóyate en tu sentido estético para crear materiales claros.<\/p>
+<p><strong>Atención<\/strong>: la inspiración puede subir y bajar. Cuando el trabajo es repetitivo, ayuda “poner andamios”: plan semanal sencillo, sesiones cortas y listas de verificación.<\/p>", "F": "<p><strong>Seguimiento (F)<\/strong> refleja qué tan constantemente conviertes intención en resultado—planificación, organización y constancia. Con un F equilibrado, puedes rendir bien, pero tu consistencia mejora mucho con un sistema claro.<\/p>
+<p><strong>Sistema mínimo<\/strong>: (1) plan semanal de una página (3 prioridades + fechas), (2) bloques diarios de 20–30 minutos, (3) revisión semanal (ordenar notas/archivos y preparar la siguiente semana). Esto suele aumentar la estabilidad académica.<\/p>
+<p><strong>Atención<\/strong>: el exceso de compromisos. Proteger tus mejores horas para las materias más difíciles suele ser clave.<\/p>", "L": "<p><strong>Liderazgo (L)<\/strong> refleja iniciativa e influencia para organizar a otros hacia una meta. No siempre significa ser “ruidoso”; a menudo es ver lo que debe ocurrir y mover el proyecto hacia adelante.<\/p>
+<p><strong>Cómo aprovecharlo<\/strong>: busca roles con retroalimentación real (clubes, debate, Model UN, equipo editorial, proyectos de servicio, gestión de equipos). Practica delegar temprano y definir roles claros.<\/p>", "C": "<p><strong>Estilo cognitivo (C)<\/strong> describe tu preferencia entre un enfoque <strong>analítico<\/strong> (paso a paso, evidencia) y uno <strong>intuitivo<\/strong> (patrones, síntesis). Un perfil equilibrado puede alternar modos según la materia.<\/p>
+<p><strong>Métodos recomendados<\/strong>: práctica con ejercicios y registro de errores (analítico) + mapas conceptuales y explicar el panorama general a otra persona (intuitivo). Regla simple: empieza amplio, termina preciso.<\/p>", "P": "<p><strong>Fisicalidad (P)<\/strong> refleja cuánto el movimiento y lo “manos a la obra” apoyan tu atención. Aunque no sea tu motor principal, pequeñas estrategias kinestésicas ayudan: descansos breves, estudiar de pie a veces, escribir a mano conceptos difíciles, caminar y recitar para memorizar.<\/p>", "S": "<p><strong>Sociabilidad (S)<\/strong> refleja cuánto aprendes a través de las personas: colaboración, empatía, enseñar y servir. Con S alto, el aprendizaje mejora cuando hay conversación, equipo y un propósito real.<\/p>
+<p><strong>Atención<\/strong>: no caer en complacer a todos. Protege bloques de concentración y pon límites saludables.<\/p>", "M": "<p><strong>Índice de especialidad (M)<\/strong> traduce señales de interés académico en posibles carreras universitarias. No es una decisión final, sino un mapa para explorar con clases, proyectos y conversaciones con mentores.<\/p>"}, "about": "BrainDot es un marco de orientación educativa con apoyo de IA para describir cómo aprende un estudiante y dónde puede prosperar. No asume “tipos fijos”; el perfil es una fotografía del momento.
+
+Cómo usamos la IA: la IA ayuda a organizar patrones de respuestas en ideas claras y útiles. Priorizamos transparencia, recolección mínima de datos y privacidad del estudiante. Este informe es para orientación educativa; no es un diagnóstico médico o psicológico."}</script>
+<script id="bd-i18n-fr" type="application/json">{"labels": {"lang.name": "Français", "report.title": "Profil Éducatif BrainDot", "report.subtitle": "Rapport d’apprentissage et de parcours académiques", "ui.print": "Imprimer / Enregistrer en PDF", "ui.language": "Langue", "section.snapshot": "Aperçu", "section.index_overview": "Aperçu des indices cognitifs", "section.deep_dive": "Analyse détaillée (version longue)", "section.academic_pathways": "Parcours académiques (Indice de majeure)", "section.next_steps": "Étapes suivantes", "section.about": "À propos de BrainDot", "field.student": "Élève", "field.grade": "Niveau", "field.school": "Établissement", "field.date": "Date du rapport", "field.report_id": "ID du rapport", "label.top_strengths": "Forces principales", "label.best_conditions": "Conditions d’apprentissage favorables", "label.growth_edges": "Axes de progression", "label.recommended_clusters": "Clusters recommandés", "label.recommended_majors": "Majeures à explorer", "note.confidential": "Rapport confidentiel à usage éducatif; ce n’est pas un diagnostic."}, "narratives": {"R": "<p><strong>Réception (R)<\/strong> mesure la facilité avec laquelle vous captez le sens, l’ambiance et les détails—dans les récits, les images, la musique ou les émotions des autres. Quand R est élevé, vous apprenez souvent par <em>connexion<\/em> : vous retenez ce que l’idée <em>signifie<\/em>, pas seulement ce qu’elle énonce.<\/p>
+<p>À l’école, cela peut se traduire par une écriture expressive, une bonne interprétation des thèmes, un sens visuel, ou des explications riches en exemples et métaphores. Le climat de classe compte aussi : le respect et la sécurité émotionnelle favorisent la concentration.<\/p>
+<p><strong>Comment l’exploiter<\/strong> : transformez l’information en signification. Utilisez cartes mentales, notes visuelles, résumés narratifs et analogies. Pour les présentations, adoptez une structure (problème → tension → idée → solution).<\/p>", "F": "<p><strong>Persévérance / Exécution (F)<\/strong> reflète la capacité à transformer une intention en résultat : planifier, organiser et terminer. Avec un F équilibré, vous pouvez réussir, surtout quand le cadre et les échéances sont clairs.<\/p>
+<p><strong>Système minimal<\/strong> : (1) plan hebdomadaire d’une page (3 priorités + dates), (2) blocs quotidiens de 20–30 minutes, (3) revue hebdomadaire (ranger les notes/fichiers et préparer la semaine suivante).<\/p>", "L": "<p><strong>Leadership (L)<\/strong> indique l’initiative et l’influence pour organiser un groupe vers un objectif. Il ne s’agit pas forcément d’être “expansif”, mais de voir la prochaine étape et de faire avancer le projet.<\/p>
+<p>Enrichissements utiles : clubs avec responsabilités réelles, débat, Model UN, équipe éditoriale, projets de service, planification d’événements—avec délégation et rôles clairs.<\/p>", "C": "<p><strong>Style cognitif (C)<\/strong> décrit une préférence entre un mode <strong>analytique<\/strong> (pas à pas, preuves) et un mode <strong>intuitif<\/strong> (patterns, synthèse). Un profil équilibré sait alterner selon les matières.<\/p>
+<p>Méthodes recommandées : exercices + journal d’erreurs (analytique) et cartes conceptuelles + expliquer la vue d’ensemble (intuitif). Règle simple : commencer large, finir précis.<\/p>", "P": "<p><strong>Physicalité (P)<\/strong> reflète dans quelle mesure le mouvement et le “faire” soutiennent l’attention. Même si ce n’est pas votre moteur principal, de petites stratégies kinesthésiques aident : pauses courtes, travailler debout parfois, écrire à la main, marcher et réciter pour mémoriser.<\/p>", "S": "<p><strong>Sociabilité (S)<\/strong> mesure l’apprentissage par les autres : collaboration, empathie, enseignement, service. Avec un S élevé, l’apprentissage s’améliore via discussions, travail d’équipe et impact concret.<\/p>
+<p>Point d’attention : éviter le “people-pleasing”. Protégez des blocs de concentration et posez des limites.<\/p>", "M": "<p><strong>Indice de spécialité (M)<\/strong> transforme des signaux d’intérêt en pistes de majeures universitaires. Ce n’est pas une décision définitive, mais une carte d’exploration via cours, projets et échanges avec des mentors.<\/p>"}, "about": "BrainDot est un cadre d’orientation éducative assisté par l’IA, conçu pour décrire comment un élève apprend et dans quels contextes il/elle peut s’épanouir. Il ne s’agit pas de “types fixes” : le profil est une photo à un instant donné.
+
+Usage de l’IA : l’IA aide à organiser les réponses en informations claires et actionnables. Nous privilégions la transparence, la collecte minimale de données et la confidentialité de l’élève. Ce rapport sert à la guidance éducative; ce n’est pas un diagnostic médical ou psychologique."}</script>
+<script id="bd-i18n-de" type="application/json">{"labels": {"lang.name": "Deutsch", "report.title": "BrainDot Bildungsprofil", "report.subtitle": "Lern- und Studienweg-Bericht", "ui.print": "Drucken / Als PDF speichern", "ui.language": "Sprache", "section.snapshot": "Überblick", "section.index_overview": "Überblick kognitiver Indizes", "section.deep_dive": "Detailanalyse (Langform)", "section.academic_pathways": "Studienwege (Major-Index)", "section.next_steps": "Nächste Schritte", "section.about": "Über BrainDot", "field.student": "Schüler:in", "field.grade": "Klasse", "field.school": "Schule", "field.date": "Berichtsdatum", "field.report_id": "Berichts-ID", "label.top_strengths": "Top-Stärken", "label.best_conditions": "Beste Lernbedingungen", "label.growth_edges": "Entwicklungsfelder", "label.recommended_clusters": "Passende Cluster", "label.recommended_majors": "Empfohlene Studienrichtungen", "note.confidential": "Vertraulicher Bericht zur Bildungsberatung; keine Diagnose."}, "narratives": {"R": "<p><strong>Rezeption (R)<\/strong> beschreibt, wie leicht du Bedeutung, Stimmung und Details wahrnimmst—in Geschichten, Bildern, Musik oder in den Emotionen anderer. Bei hohem R lernst du oft über <em>Verknüpfung<\/em>: Du merkst dir, was ein Inhalt <em>bedeutet<\/em>, nicht nur, was dort steht.<\/p>
+<p>In der Schule zeigt sich das häufig in ausdrucksstarkem Schreiben, guter Themeninterpretation, visuellem Gespür oder Erklärungen mit Beispielen und Metaphern. Auch das Klassenklima wirkt: Respekt und emotionale Sicherheit fördern die Konzentration.<\/p>
+<p><strong>So nutzt du die Stärke<\/strong>: verwandle Informationen in Bedeutung—Mindmaps, visuelle Notizen, narrative Zusammenfassungen, Analogien. Für Präsentationen hilft Storytelling (Problem → Spannung → Einsicht → Lösung).<\/p>", "F": "<p><strong>Follow-through / Umsetzung (F)<\/strong> zeigt, wie zuverlässig du Absichten in fertige Ergebnisse umsetzt—Planung, Ordnung, Routine. Mit einem ausgeglichenen F bist du leistungsfähig, besonders wenn Erwartungen und Deadlines klar sind.<\/p>
+<p><strong>Minimal-System<\/strong>: (1) Wochenplan auf einer Seite (Top 3 + Termine), (2) tägliche 20–30-Minuten-Fokusblöcke, (3) Wochen-Reset (Notizen/Dateien ordnen, offene Aufgaben prüfen, nächste Woche vorbereiten).<\/p>", "L": "<p><strong>Leadership (L)<\/strong> steht für Initiative und Einfluss, um Menschen auf ein Ziel auszurichten. Das bedeutet nicht automatisch “laut”, sondern oft: du siehst den nächsten Schritt und bringst Fortschritt in Gang.<\/p>
+<p>Gut passend sind Rollen mit echtem Feedback: Clubs, Debatte, Model UN, Redaktionsteams, Service-Projekte, Eventplanung—mit früher Delegation und klaren Rollen.<\/p>", "C": "<p><strong>Kognitiver Stil (C)<\/strong> beschreibt eine Präferenz zwischen <strong>analytisch<\/strong> (Schritt für Schritt, Belege) und <strong>intuitiv<\/strong> (Muster, Synthese). Ein balanciertes Profil kann je nach Fach wechseln.<\/p>
+<p>Empfohlene Methoden: Aufgaben + Fehlerprotokoll (analytisch) und Konzeptkarten + das große Bild jemandem erklären (intuitiv). Einfache Regel: breit starten, präzise enden.<\/p>", "P": "<p><strong>Körperlichkeit (P)<\/strong> zeigt, wie sehr Bewegung und “Hands-on” deine Aufmerksamkeit unterstützen. Auch wenn es nicht dein Hauptmotor ist, helfen kleine kinästhetische Strategien: kurze Pausen, manchmal im Stehen lernen, schwierige Inhalte handschriftlich strukturieren, beim Gehen wiederholen.<\/p>", "S": "<p><strong>Sozialität (S)<\/strong> beschreibt, wie stark du über Menschen lernst: Zusammenarbeit, Empathie, Erklären, Helfen. Bei hohem S steigt die Behaltensleistung durch Austausch, Teamarbeit und echten Sinnbezug.<\/p>
+<p>Achte auf Grenzen: unterstützend sein ist am wirksamsten, wenn du deine Fokuszeiten schützt.<\/p>", "M": "<p><strong>Major-Index (M)<\/strong> übersetzt Interessen-Signale in mögliche Studienrichtungen. Es ist keine endgültige Entscheidung, sondern eine Landkarte zum Ausprobieren—über Kurse, Projekte und Gespräche mit Mentor:innen.<\/p>"}, "about": "BrainDot ist ein KI-gestützter Rahmen zur Bildungsberatung, der beschreibt, wie Schüler:innen lernen und in welchen akademischen Umgebungen sie gut aufblühen können. BrainDot geht nicht von “festen Typen” aus; das Profil ist eine Momentaufnahme.
+
+KI-Einsatz: Die KI hilft, Antwortmuster in verständliche, umsetzbare Erkenntnisse zu strukturieren. Wir priorisieren Transparenz, minimale Datenerhebung und Datenschutz. Dieser Bericht dient der Bildungsberatung; er ist keine medizinische oder psychologische Diagnose."}</script>
+
+<script>
+(function(){
+  const report = JSON.parse(document.getElementById('bd-report').textContent);
+  const i18n = {
+    en: JSON.parse(document.getElementById('bd-i18n-en').textContent),
+    ko: JSON.parse(document.getElementById('bd-i18n-ko').textContent),
+    es: JSON.parse(document.getElementById('bd-i18n-es').textContent),
+    fr: JSON.parse(document.getElementById('bd-i18n-fr').textContent),
+    de: JSON.parse(document.getElementById('bd-i18n-de').textContent)
+  };
+
+  const LANGS = report.meta.available_languages || ['en'];
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang') || localStorage.getItem('bd_lang') || report.meta.language_default || 'en';
+  if(!LANGS.includes(lang)) lang = 'en';
+
+  const langSelect = document.getElementById('langSelect');
+  LANGS.forEach(code => {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = i18n[code]?.labels?.["lang.name"] || code;
+    langSelect.appendChild(opt);
+  });
+  langSelect.value = lang;
+  langSelect.addEventListener('change', (e)=>{
+    localStorage.setItem('bd_lang', e.target.value);
+    const u = new URL(window.location.href);
+    u.searchParams.set('lang', e.target.value);
+    window.location.href = u.toString();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  function t(key){
+    return (i18n[lang] && i18n[lang].labels && i18n[lang].labels[key]) || (i18n.en.labels[key]) || key;
+  }
+
+  // Apply labels
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+
+  // Meta cards
+  const metaGrid = document.getElementById('metaGrid');
+  const metaItems = [
+    {k: t('field.student'), v: report.student.name},
+    {k: t('field.grade'), v: report.student.grade},
+    {k: t('field.school'), v: report.student.school},
+    {k: t('field.date'), v: report.meta.generated_date},
+    {k: t('field.report_id'), v: report.student.report_id},
+    {k: 'Assessment', v: report.student.assessment}
+  ];
+  metaItems.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = 'meta';
+    div.innerHTML = `<div class="k">${item.k}</div><div class="v">${item.v}</div>`;
+    metaGrid.appendChild(div);
+  });
+
+  // Snapshot lists
+  function fillList(id, arr){
+    const ul = document.getElementById(id);
+    ul.innerHTML = '';
+    arr.forEach(x=>{
+      const li = document.createElement('li');
+      li.textContent = x;
+      ul.appendChild(li);
+    });
+  }
+  fillList('topStrengths', report.highlights.top_strengths || []);
+  fillList('bestConditions', report.highlights.best_learning_conditions || []);
+  fillList('growthEdges', report.highlights.growth_edges || []);
+
+  // Clusters
+  const clusters = document.getElementById('clusters');
+  clusters.innerHTML = '';
+  (report.major_insights.top_clusters || []).forEach(c=>{
+    const wrap = document.createElement('div');
+    wrap.style.marginTop = '10px';
+    wrap.innerHTML = `<div style="font-weight:700">${c.cluster} <span style="color:var(--muted);font-weight:600">• ${c.fit}</span></div>
+                      <div class="major-row" style="margin-top:8px">${(c.example_majors||[]).map(m=>`<span class="pill">${m}</span>`).join('')}</div>`;
+    clusters.appendChild(wrap);
+  });
+
+  // Index cards (R/F/L/C/P/S)
+  const indexOrder = ['R','F','L','C','P','S'];
+  const indexGrid = document.getElementById('indexGrid');
+  indexGrid.innerHTML = '';
+  indexOrder.forEach(code=>{
+    const sc = report.scores[code];
+    const card = document.createElement('div');
+    card.className = 'index-card';
+    const pct = (sc.score==null?0:Math.max(0,Math.min(100,sc.score)));
+    card.innerHTML = `
+      <div class="index-top">
+        <div class="badge">${code}</div>
+        <div>
+          <div class="index-name">${sc.name}</div>
+          <div class="index-label">${sc.label}</div>
+        </div>
+      </div>
+      <div class="bar"><div style="width:${pct}%;"></div></div>
+      <div class="mini">${sc.band || ''}${sc.tilt ? ' • ' + sc.tilt : ''}${(sc.percentile!=null) ? ' • Percentile ' + sc.percentile : ''}</div>
+    `;
+    indexGrid.appendChild(card);
+  });
+
+  // Deep dive narratives
+  const deepDive = document.getElementById('deepDive');
+  deepDive.innerHTML = '';
+  indexOrder.concat(['M']).forEach(code=>{
+    const n = i18n[lang]?.narratives?.[code] || i18n.en.narratives[code] || '';
+    const titleMap = {
+      R: report.scores.R.name, F: report.scores.F.name, L: report.scores.L.name,
+      C: report.scores.C.name, P: report.scores.P.name, S: report.scores.S.name,
+      M: report.scores.M.name
+    };
+    const sec = document.createElement('div');
+    sec.className = 'deep';
+    sec.innerHTML = `<h3>${titleMap[code]} (${code})</h3><div class="content">${n}</div>`;
+    deepDive.appendChild(sec);
+  });
+
+  // Majors
+  const majorsList = document.getElementById('majorsList');
+  majorsList.innerHTML = '';
+  (report.major_insights.recommended_majors || []).forEach(m=>{
+    const div = document.createElement('div');
+    div.style.marginTop='12px';
+    div.innerHTML = `<div style="font-weight:800">${m.major}</div>
+      <div style="color:var(--muted);margin-top:4px;line-height:1.45">${m.why}</div>
+      <div class="major-row" style="margin-top:8px">${(m.related||[]).map(x=>`<span class="pill">${x}</span>`).join('')}</div>`;
+    majorsList.appendChild(div);
+  });
+
+  // About
+  document.getElementById('aboutText').textContent = i18n[lang]?.about || i18n.en.about || '';
+})();
+</script>
+</body>
+</html>

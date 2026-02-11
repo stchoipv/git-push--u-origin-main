@@ -1,0 +1,138 @@
+{
+  "R": {
+    "1": {
+      "name_en": "Emotionally Restrained",
+      "name_ko": "감성절제형"
+    },
+    "2": {
+      "name_en": "Emotionally Sensitive",
+      "name_ko": "감성민감형"
+    },
+    "3": {
+      "name_en": "Emotionally Expressive",
+      "name_ko": "감성 풍부형"
+    },
+    "4-1": {
+      "name_en": "Imaginative / Artistic",
+      "name_ko": "예술적 상상형"
+    },
+    "4-2": {
+      "name_en": "Scientific / Imaginative",
+      "name_ko": "과학적 상상형"
+    }
+  },
+  "L": {
+    "1": {
+      "name_en": "Stable leadership",
+      "name_ko": "안정적 리더십"
+    },
+    "2": {
+      "name_en": "Balanced (middle-ground) leadership",
+      "name_ko": "중용적 리더십"
+    },
+    "3": {
+      "name_en": "Goal-oriented leadership",
+      "name_ko": "목표지향적 리더십"
+    },
+    "4-1": {
+      "name_en": "Power-driven leadership",
+      "name_ko": "파워지향적 리더십"
+    },
+    "4-2": {
+      "name_en": "Professional leadership",
+      "name_ko": "전문가적 리더십"
+    }
+  },
+  "S": {
+    "1": {
+      "name_en": "Independent / reclusive",
+      "name_ko": "독립·은둔형"
+    },
+    "2": {
+      "name_en": "Strategic relationship",
+      "name_ko": "관계전략형"
+    },
+    "3": {
+      "name_en": "Relationship-focused type",
+      "name_ko": "관계중심형"
+    },
+    "4-1": {
+      "name_en": "Self-sacrificing type",
+      "name_ko": "자기희생형"
+    },
+    "4-2": {
+      "name_en": "Genuine interpersonal type",
+      "name_ko": "순수 대인관계형"
+    }
+  },
+  "W": {
+    "1": {
+      "name_en": "Self-directed",
+      "name_ko": "자기주도적 실천가"
+    },
+    "2": {
+      "name_en": "Strategic (wise) executor",
+      "name_ko": "지혜로운 선택적 실천가"
+    },
+    "3": {
+      "name_en": "Responsible",
+      "name_ko": "책임감 있는 실천가"
+    },
+    "4": {
+      "name_en": "Perfectionist",
+      "name_ko": "완벽주의적 실천가"
+    }
+  },
+  "P": {
+    "1": {
+      "name_en": "Static activity",
+      "name_ko": "정적 활동형"
+    },
+    "2": {
+      "name_en": "Selective activity",
+      "name_ko": "선택적 활동형"
+    },
+    "3": {
+      "name_en": "Field-oriented operator",
+      "name_ko": "현장중심형"
+    },
+    "4": {
+      "name_en": "Sports player",
+      "name_ko": "스포츠형"
+    }
+  },
+  "C": {
+    "1": {
+      "name_en": "Intuitive style",
+      "name_ko": "직감 우세형"
+    },
+    "2": {
+      "name_en": "Perceptive / communicative style",
+      "name_ko": "소통·감각 우세형"
+    },
+    "3": {
+      "name_en": "Strategic style",
+      "name_ko": "전략 우세형"
+    },
+    "4": {
+      "name_en": "Conceptual / design style",
+      "name_ko": "개념·디자인 우세형"
+    },
+    "5": {
+      "name_en": "Logical / conceptual style",
+      "name_ko": "개념·논리 우세형"
+    },
+    "6": {
+      "name_en": "Scientific / exploratory style",
+      "name_ko": "실험·탐구 우세형"
+    },
+    "7": {
+      "name_en": "Integrative style",
+      "name_ko": "탐구·통합 우세형"
+    },
+    "8": {
+      "name_en": "Engineering / problem-solving style",
+      "name_ko": "분석·해결 우세형"
+    }
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://braindot.ai/schemas/report.schema.json",
+  "title": "Braindot Education Report",
+  "type": "object",
+  "required": [
+    "meta",
+    "student",
+    "assessment",
+    "results"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "product",
+        "report_type",
+        "generated_at",
+        "language_default"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "product": {
+          "type": "string",
+          "enum": [
+            "BrainDot"
+          ]
+        },
+        "report_type": {
+          "type": "string",
+          "enum": [
+            "education"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "language_default": {
+          "type": "string",
+          "enum": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "ko"
+          ]
+        },
+        "supported_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es",
+              "fr",
+              "de",
+              "ko"
+            ]
+          }
+        },
+        "branding": {
+          "type": "object",
+          "properties": {
+            "brand_name": {
+              "type": "string"
+            },
+            "logo_url": {
+              "type": "string"
+            },
+            "theme": {
+              "type": "string"
+            }
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "properties": {
+            "sharing": {
+              "type": "string",
+              "enum": [
+                "private",
+                "shareable_link",
+                "export_only"
+              ]
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "student": {
+      "type": "object",
+      "required": [
+        "display_name"
+      ],
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "student_id": {
+          "type": "string"
+        },
+        "birth_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "grade_level": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "school": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counselor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "form_id",
+        "questions_version",
+        "scale",
+        "completed_at"
+      ],
+      "properties": {
+        "form_id": {
+          "type": "string",
+          "enum": [
+            "braindot-30q"
+          ]
+        },
+        "questions_version": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "object",
+          "required": [
+            "type",
+            "min",
+            "max",
+            "labels"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "likert"
+              ]
+            },
+            "min": {
+              "type": "integer",
+              "enum": [
+                1
+              ]
+            },
+            "max": {
+              "type": "integer",
+              "enum": [
+                5
+              ]
+            },
+            "labels": {
+              "type": "object",
+              "description": "Localized labels for scale endpoints and midpoints.",
+              "properties": {
+                "en": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                },
+                "es": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                },
+                "fr": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                },
+                "de": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                },
+                "ko": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 5,
+                  "maxItems": 5
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "time_spent_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payment": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "stripe",
+                "none"
+              ]
+            },
+            "receipt_email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email"
+            },
+            "transaction_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "results": {
+      "type": "object",
+      "required": [
+        "type_profile",
+        "indices"
+      ],
+      "properties": {
+        "type_profile": {
+          "type": "object",
+          "required": [
+            "type_id",
+            "type_code",
+            "summary"
+          ],
+          "properties": {
+            "type_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "type_code": {
+              "type": "string"
+            },
+            "summary": {
+              "$ref": "#/definitions/localized_richtext"
+            },
+            "one_line_label": {
+              "$ref": "#/definitions/localized_text"
+            }
+          },
+          "additionalProperties": true
+        },
+        "indices": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "$ref": "#/definitions/index_result"
+          }
+        },
+        "highlights": {
+          "type": "object",
+          "properties": {
+            "top_strengths": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/localized_text"
+              }
+            },
+            "growth_edges": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/localized_text"
+              }
+            },
+            "learning_style": {
+              "$ref": "#/definitions/localized_richtext"
+            }
+          },
+          "additionalProperties": true
+        },
+        "major_fit": {
+          "type": "object",
+          "description": "Optional major recommendations. Appears when Major Index module is taken or counselor adds preferences.",
+          "properties": {
+            "is_available": {
+              "type": "boolean"
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "major_index_module",
+                "counselor_input",
+                "inferred_from_profile",
+                "none"
+              ]
+            },
+            "themes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/localized_text"
+              }
+            },
+            "top_majors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "why_fit": {
+                    "$ref": "#/definitions/localized_richtext"
+                  },
+                  "related_majors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "careers_examples": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "notes": {
+              "$ref": "#/definitions/localized_richtext"
+            }
+          },
+          "additionalProperties": true
+        },
+        "disclaimer": {
+          "$ref": "#/definitions/localized_richtext"
+        },
+        "manifesto_excerpt": {
+          "$ref": "#/definitions/localized_richtext"
+        }
+      },
+      "additionalProperties": true
+    },
+    "debug": {
+      "type": "object",
+      "description": "Optional. Exclude from exports for privacy.",
+      "properties": {
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "raw_by_index": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "thresholds": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "localized_text": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "es": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        },
+        "de": {
+          "type": "string"
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "localized_richtext": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "es": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        },
+        "de": {
+          "type": "string"
+        },
+        "ko": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "HTML-safe rich text (no script). Use <p>, <ul>, <li>, <strong>, <em>."
+    },
+    "index_result": {
+      "type": "object",
+      "required": [
+        "code",
+        "name",
+        "score",
+        "level",
+        "narrative_long"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "R",
+            "L",
+            "S",
+            "W",
+            "P",
+            "C"
+          ]
+        },
+        "name": {
+          "$ref": "#/definitions/localized_text"
+        },
+        "score": {
+          "type": "object",
+          "required": [
+            "raw",
+            "min_raw",
+            "max_raw",
+            "percent"
+          ],
+          "properties": {
+            "raw": {
+              "type": "integer"
+            },
+            "min_raw": {
+              "type": "integer"
+            },
+            "max_raw": {
+              "type": "integer"
+            },
+            "percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "level": {
+          "type": "object",
+          "required": [
+            "base",
+            "code",
+            "label"
+          ],
+          "properties": {
+            "base": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "code": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "#/definitions/localized_text"
+            }
+          },
+          "additionalProperties": true
+        },
+        "narrative_long": {
+          "$ref": "#/definitions/localized_richtext"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/localized_text"
+          }
+        },
+        "watch_outs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/localized_text"
+          }
+        },
+        "growth_tips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/localized_text"
+          }
+        },
+        "learning_activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/localized_text"
+          }
+        },
+        "chart": {
+          "type": "object",
+          "properties": {
+            "display_max": {
+              "type": "number"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
